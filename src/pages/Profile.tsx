@@ -1,47 +1,47 @@
-import React, { useState } from 'react';
-import { useAuth } from '../contexts/AuthContext';
-import { Camera, Save, MapPin, Phone, Mail, Globe, Edit3 } from 'lucide-react';
+import React, { useState } from "react";
+import { useAuth } from "../contexts/AuthContext";
+import { Camera, Save, MapPin, Phone, Mail, Globe, Edit3 } from "lucide-react";
 
 const Profile: React.FC = () => {
   const { user } = useAuth();
   const [isEditing, setIsEditing] = useState(false);
   const [formData, setFormData] = useState({
-    name: user?.name || '',
-    email: user?.email || '',
-    phone: '+1 (555) 123-4567',
-    location: 'New York, NY',
-    website: 'www.johndoe.dev',
-    bio: 'Experienced software developer with a passion for creating innovative solutions...',
-    skills: ['React', 'TypeScript', 'Node.js', 'Python', 'AWS'],
+    name: user?.name || "",
+    email: user?.email || "",
+    phone: "+1 (555) 123-4567",
+    location: "New York, NY",
+    website: "www.johndoe.dev",
+    bio: "Experienced software developer with a passion for creating innovative solutions...",
+    skills: ["React", "TypeScript", "Node.js", "Python", "AWS"],
     experience: [
       {
-        title: 'Senior Software Engineer',
-        company: 'TechCorp Inc.',
-        duration: '2022 - Present',
-        description: 'Lead development of customer-facing web applications'
+        title: "Senior Software Engineer",
+        company: "TechCorp Inc.",
+        duration: "2022 - Present",
+        description: "Lead development of customer-facing web applications",
       },
       {
-        title: 'Software Engineer',
-        company: 'StartupXYZ',
-        duration: '2020 - 2022',
-        description: 'Developed and maintained multiple React applications'
-      }
+        title: "Software Engineer",
+        company: "StartupXYZ",
+        duration: "2020 - 2022",
+        description: "Developed and maintained multiple React applications",
+      },
     ],
     education: [
       {
-        degree: 'Bachelor of Science in Computer Science',
-        school: 'University of Technology',
-        year: '2020'
-      }
-    ]
+        degree: "Bachelor of Science in Computer Science",
+        school: "University of Technology",
+        year: "2020",
+      },
+    ],
   });
 
   if (!user) return <div>Please log in to view your profile</div>;
 
   const handleInputChange = (field: string, value: string) => {
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
-      [field]: value
+      [field]: value,
     }));
   };
 
@@ -56,47 +56,50 @@ const Profile: React.FC = () => {
         <div className="profile-header">
           <div className="profile-avatar-section">
             <div className="profile-avatar-container">
-  <img
-    src={
-      formData.avatar ||
-      user.avatar ||
-      `https://api.dicebear.com/7.x/initials/svg?seed=${user.name}`
-    }
-    alt={user.name}
-    className="profile-avatar"
-  />
-  <label htmlFor="avatar-upload" className="avatar-upload-btn">
-    <Camera size={16} />
-  </label>
-  <input
-    type="file"
-    id="avatar-upload"
-    accept="image/*"
-    style={{ display: "none" }}
-    onChange={(e) => {
-      const file = e.target.files?.[0];
-      if (file) {
-        const reader = new FileReader();
-        reader.onloadend = () => {
-          setFormData((prev) => ({
-            ...prev,
-            avatar: reader.result as string,
-          }));
-        };
-        reader.readAsDataURL(file);
-      }
-    }}
-  />
-</div>
-
+              <img
+                src={
+                  formData.avatar ||
+                  user.avatar ||
+                  `https://api.dicebear.com/7.x/initials/svg?seed=${user.name}`
+                }
+                alt={user.name}
+                className="profile-avatar"
+              />
+              <label htmlFor="avatar-upload" className="avatar-upload-btn">
+                <Camera size={16} />
+              </label>
+              <input
+                type="file"
+                id="avatar-upload"
+                accept="image/*"
+                style={{ display: "none" }}
+                onChange={(e) => {
+                  const file = e.target.files?.[0];
+                  if (file) {
+                    const reader = new FileReader();
+                    reader.onloadend = () => {
+                      setFormData((prev) => ({
+                        ...prev,
+                        avatar: reader.result as string,
+                      }));
+                    };
+                    reader.readAsDataURL(file);
+                  }
+                }}
+              />
+            </div>
           </div>
-          
+
           <div className="profile-info">
             <div className="profile-title">
               <h1>{user.name}</h1>
-              <p className="user-role">{user.role === 'jobseeker' ? 'Job Seeker' : `Employer at ${user.company}`}</p>
+              <p className="user-role">
+                {user.role === "jobseeker"
+                  ? "Job Seeker"
+                  : `Employer at ${user.company}`}
+              </p>
             </div>
-            
+
             <div className="profile-actions">
               {isEditing ? (
                 <>
@@ -104,12 +107,18 @@ const Profile: React.FC = () => {
                     <Save size={18} />
                     Save Changes
                   </button>
-                  <button className="btn btn-outline" onClick={() => setIsEditing(false)}>
+                  <button
+                    className="btn btn-outline"
+                    onClick={() => setIsEditing(false)}
+                  >
                     Cancel
                   </button>
                 </>
               ) : (
-                <button className="btn btn-primary" onClick={() => setIsEditing(true)}>
+                <button
+                  className="btn btn-primary"
+                  onClick={() => setIsEditing(true)}
+                >
                   <Edit3 size={18} />
                   Edit Profile
                 </button>
@@ -130,27 +139,31 @@ const Profile: React.FC = () => {
                       <input
                         type="text"
                         value={formData.name}
-                        onChange={(e) => handleInputChange('name', e.target.value)}
+                        onChange={(e) =>
+                          handleInputChange("name", e.target.value)
+                        }
                       />
                     ) : (
                       <p>{formData.name}</p>
                     )}
                   </div>
-                  
+
                   <div className="form-group">
                     <label>Email</label>
                     {isEditing ? (
                       <input
                         type="email"
                         value={formData.email}
-                        onChange={(e) => handleInputChange('email', e.target.value)}
+                        onChange={(e) =>
+                          handleInputChange("email", e.target.value)
+                        }
                       />
                     ) : (
                       <p>{formData.email}</p>
                     )}
                   </div>
                 </div>
-                
+
                 <div className="form-row">
                   <div className="form-group">
                     <label>Phone</label>
@@ -158,47 +171,53 @@ const Profile: React.FC = () => {
                       <input
                         type="tel"
                         value={formData.phone}
-                        onChange={(e) => handleInputChange('phone', e.target.value)}
+                        onChange={(e) =>
+                          handleInputChange("phone", e.target.value)
+                        }
                       />
                     ) : (
                       <p>{formData.phone}</p>
                     )}
                   </div>
-                  
+
                   <div className="form-group">
                     <label>Location</label>
                     {isEditing ? (
                       <input
                         type="text"
                         value={formData.location}
-                        onChange={(e) => handleInputChange('location', e.target.value)}
+                        onChange={(e) =>
+                          handleInputChange("location", e.target.value)
+                        }
                       />
                     ) : (
                       <p>{formData.location}</p>
                     )}
                   </div>
                 </div>
-                
+
                 <div className="form-group">
                   <label>Website</label>
                   {isEditing ? (
                     <input
                       type="url"
                       value={formData.website}
-                      onChange={(e) => handleInputChange('website', e.target.value)}
+                      onChange={(e) =>
+                        handleInputChange("website", e.target.value)
+                      }
                     />
                   ) : (
                     <p>{formData.website}</p>
                   )}
                 </div>
-                
+
                 <div className="form-group">
                   <label>Bio</label>
                   {isEditing ? (
                     <textarea
                       rows={4}
                       value={formData.bio}
-                      onChange={(e) => handleInputChange('bio', e.target.value)}
+                      onChange={(e) => handleInputChange("bio", e.target.value)}
                     />
                   ) : (
                     <p>{formData.bio}</p>
@@ -207,13 +226,15 @@ const Profile: React.FC = () => {
               </div>
             </div>
 
-            {user.role === 'jobseeker' && (
+            {user.role === "jobseeker" && (
               <>
                 <div className="profile-section">
                   <h3>Skills</h3>
                   <div className="skills-list">
                     {formData.skills.map((skill, index) => (
-                      <span key={index} className="skill-tag">{skill}</span>
+                      <span key={index} className="skill-tag">
+                        {skill}
+                      </span>
                     ))}
                   </div>
                 </div>
@@ -225,7 +246,9 @@ const Profile: React.FC = () => {
                       <div key={index} className="experience-item">
                         <div className="experience-header">
                           <h4>{exp.title}</h4>
-                          <span className="experience-duration">{exp.duration}</span>
+                          <span className="experience-duration">
+                            {exp.duration}
+                          </span>
                         </div>
                         <h5>{exp.company}</h5>
                         <p>{exp.description}</p>
@@ -252,7 +275,7 @@ const Profile: React.FC = () => {
             )}
           </div>
 
-          <div className="profile-sidebar">
+          <div className="profile-sidebar text-[#1F2937]">
             <div className="contact-info">
               <h4>Contact Information</h4>
               <div className="contact-list">
@@ -296,7 +319,19 @@ const Profile: React.FC = () => {
             <div className="resume-section">
               <h4>Resume</h4>
               <div className="resume-actions">
-                <button className="btn btn-outline">Upload Resume</button>
+                <label className="btn btn-outline cursor-pointer">
+                  <input
+                    type="file"
+                    accept=".pdf,.doc,.docx"
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      console.log("selected file:", file);
+                    }}
+                    className="hidden"
+                  />
+                  Upload Resume
+                </label>
+
                 <button className="btn btn-primary">Download PDF</button>
               </div>
             </div>

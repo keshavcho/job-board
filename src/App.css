@@ -3968,7 +3968,7 @@ body {
   font-size: 1.125rem;
   font-weight: 700;
   margin-bottom: 1.5rem;
-  color: rgb(250, 248, 248);
+  color: rgb(248, 244, 244);
 }
 
 .footer-logo {
@@ -3985,7 +3985,7 @@ body {
 }
 
 .footer-section p {
-  color: #d1d5db;
+  color: #0b0b0b;
   line-height: 1.6;
   margin-bottom: 1.5rem;
 }
@@ -4039,7 +4039,7 @@ body {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  color: #374151; /* makes both icon and text slate dark */
+  color: #ebeef1; /* makes both icon and text slate dark */
 }
 
 .contact-item span {

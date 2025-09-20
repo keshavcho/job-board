@@ -7,11 +7,11 @@ const Footer: React.FC = () => {
     <footer className="footer">
       <div className="section-container footer-container">
         <div className="footer-content">
-          <div className="footer-section">
+          <div>
             <Link to="/" className="footer-logo">
               Talent<span>Flow</span>
             </Link>
-            <p>
+            <p className='text-white'>
               Our platform is designed to help you find the perfect job and
               achieve your professional dreams. Connect with top employers and
               take your career to the next level.
@@ -65,23 +65,20 @@ const Footer: React.FC = () => {
             </ul>
           </div>
 
-          <div className="footer-section">
-            <h4>Contact Info</h4>
-            <div className="contact-info">
-              <div className="contact-item">
-                <Phone size={16} />
-                <span>+1 (555) 123-4567</span>
-              </div>
-              <div className="contact-item">
-                <Mail size={16} />
-                <span>info@talentflow.com</span>
-              </div>
-              <div className="contact-item">
-                <MapPin size={16} />
-                <span>123 Business Ave, Suite 100<br />New York, NY 10001</span>
-              </div>
-            </div>
-          </div>
+          <div className="footer-section bg-[#1F2937] text-white p-6 rounded-lg shadow-md">
+  <h4 className="text-lg font-semibold mb-4 text-white">Contact Info</h4>
+
+  <div className=" space-y-3">
+    <div className=" flex text-white items-start gap-2">
+      <MapPin size={18} />
+      <span>
+        123 Business Ave, Suite 100 <br />
+        New York, NY 10001
+      </span>
+    </div>
+  </div>
+</div>
+
         </div>
       </div>
 

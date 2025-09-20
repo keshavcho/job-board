@@ -74,20 +74,20 @@ const Navbar: React.FC = () => {
               </>
             ) : (
               <>
-  <Link 
-    to="/login"
+  <button
+  
     onClick={() => handleAuthClick('login')}
     className="nav-auth-btn nav-login-btn"
   >
     Login
-  </Link>
-  <Link 
-    to="/register"
+  </button>
+  <button 
+    
     onClick={() => handleAuthClick('register')}
     className="btn nav-register-btn"
   >
     Register
-  </Link>
+  </button>
 </>
 
             )}
